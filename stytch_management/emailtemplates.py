@@ -23,6 +23,7 @@ from stytch_management.models.emailtemplates import (
     UnsetDefaultResponse,
     UpdateResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class EmailTemplates:
@@ -79,9 +80,7 @@ class EmailTemplates:
                 else custom_html_customization.dict()
             )
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/email_templates"
-        path = path.replace("${project_slug}", str(project_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/email_templates"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -104,10 +103,7 @@ class EmailTemplates:
             raise ClientError("MISSING_PATH_PARAMETER", "template_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/email_templates/${template_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${template_id}", str(template_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/email_templates/{encode_path_param(template_id)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -127,9 +123,7 @@ class EmailTemplates:
             raise ClientError("MISSING_PATH_PARAMETER", "project_slug cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/email_templates"
-        path = path.replace("${project_slug}", str(project_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/email_templates"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -185,10 +179,7 @@ class EmailTemplates:
                 else custom_html_customization.dict()
             )
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/email_templates/${template_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${template_id}", str(template_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/email_templates/{encode_path_param(template_id)}"
 
         response_json = self._http_client.put(path, json=data if data else None)
 
@@ -211,10 +202,7 @@ class EmailTemplates:
             raise ClientError("MISSING_PATH_PARAMETER", "template_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/email_templates/${template_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${template_id}", str(template_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/email_templates/{encode_path_param(template_id)}"
 
         response_json = self._http_client.delete(path)
 
@@ -242,10 +230,7 @@ class EmailTemplates:
         data: Dict[str, Any] = {}
         data["template_id"] = template_id
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/default_email_templates/${email_template_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${email_template_type}", str(email_template_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/default_email_templates/{encode_path_param(email_template_type)}"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -270,10 +255,7 @@ class EmailTemplates:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/default_email_templates/${email_template_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${email_template_type}", str(email_template_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/default_email_templates/{encode_path_param(email_template_type)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -299,10 +281,7 @@ class EmailTemplates:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/default_email_templates/${email_template_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${email_template_type}", str(email_template_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/default_email_templates/{encode_path_param(email_template_type)}"
 
         response_json = self._http_client.delete(path)
 

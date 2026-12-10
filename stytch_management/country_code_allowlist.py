@@ -16,6 +16,7 @@ from stytch_management.models.country_code_allowlist import (
     SetAllowedSMSCountryCodesResponse,
     SetAllowedWhatsAppCountryCodesResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class CountryCodeAllowlist:
@@ -43,10 +44,7 @@ class CountryCodeAllowlist:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/allowed_country_codes/sms"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/allowed_country_codes/sms"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -72,10 +70,7 @@ class CountryCodeAllowlist:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/allowed_country_codes/whatsapp"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/allowed_country_codes/whatsapp"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -104,10 +99,7 @@ class CountryCodeAllowlist:
         data: Dict[str, Any] = {}
         data["country_codes"] = country_codes
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/allowed_country_codes/sms"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/allowed_country_codes/sms"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -135,10 +127,7 @@ class CountryCodeAllowlist:
         data: Dict[str, Any] = {}
         data["country_codes"] = country_codes
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/allowed_country_codes/whatsapp"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/allowed_country_codes/whatsapp"
 
         response_json = self._http_client.post(path, json=data if data else None)
 

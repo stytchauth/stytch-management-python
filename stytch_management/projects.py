@@ -17,6 +17,7 @@ from stytch_management.models.projects import (
     GetResponse,
     UpdateResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class Projects:
@@ -64,9 +65,7 @@ class Projects:
             raise ClientError("MISSING_PATH_PARAMETER", "project_slug cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}"
-        path = path.replace("${project_slug}", str(project_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -106,9 +105,7 @@ class Projects:
         if name is not None:
             data["name"] = name
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}"
-        path = path.replace("${project_slug}", str(project_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}"
 
         response_json = self._http_client.patch(path, json=data if data else None)
 
@@ -127,9 +124,7 @@ class Projects:
             raise ClientError("MISSING_PATH_PARAMETER", "project_slug cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}"
-        path = path.replace("${project_slug}", str(project_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}"
 
         response_json = self._http_client.delete(path)
 

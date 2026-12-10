@@ -11,6 +11,7 @@ from typing import Any, Dict, Optional
 from stytch_management.errors import ClientError
 from stytch_management.http_client import HTTPClient
 from stytch_management.models.jwttemplates import GetResponse, SetResponse
+from stytch_management.paths import encode_path_param
 
 
 class JWTTemplates:
@@ -44,11 +45,7 @@ class JWTTemplates:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/jwt_templates/${jwt_template_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${jwt_template_type}", str(jwt_template_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/jwt_templates/{encode_path_param(jwt_template_type)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -86,11 +83,7 @@ class JWTTemplates:
         data["template_content"] = template_content
         data["custom_audience"] = custom_audience
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/jwt_templates/${jwt_template_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${jwt_template_type}", str(jwt_template_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/jwt_templates/{encode_path_param(jwt_template_type)}"
 
         response_json = self._http_client.put(path, json=data if data else None)
 

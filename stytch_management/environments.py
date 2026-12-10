@@ -18,6 +18,7 @@ from stytch_management.models.environments import (
     GetResponse,
     UpdateResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class Environments:
@@ -94,9 +95,7 @@ class Environments:
                 idp_dynamic_client_registration_access_token_template_content
             )
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments"
-        path = path.replace("${project_slug}", str(project_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -121,10 +120,7 @@ class Environments:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -144,9 +140,7 @@ class Environments:
             raise ClientError("MISSING_PATH_PARAMETER", "project_slug cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments"
-        path = path.replace("${project_slug}", str(project_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -226,10 +220,7 @@ class Environments:
                 idp_dynamic_client_registration_access_token_template_content
             )
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}"
 
         response_json = self._http_client.patch(path, json=data if data else None)
 
@@ -254,10 +245,7 @@ class Environments:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}"
 
         response_json = self._http_client.delete(path)
 
@@ -282,12 +270,7 @@ class Environments:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = (
-            "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/metrics"
-        )
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/metrics"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
