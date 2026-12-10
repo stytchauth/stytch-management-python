@@ -16,6 +16,7 @@ from stytch_management.models.publictokens import (
     GetAllResponse,
     GetResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class PublicTokens:
@@ -43,10 +44,7 @@ class PublicTokens:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/public_tokens"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/public_tokens"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -75,11 +73,7 @@ class PublicTokens:
             raise ClientError("MISSING_PATH_PARAMETER", "public_token cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/public_tokens/${public_token}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${public_token}", str(public_token))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/public_tokens/{encode_path_param(public_token)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -105,10 +99,7 @@ class PublicTokens:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/public_tokens"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/public_tokens"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -138,11 +129,7 @@ class PublicTokens:
             raise ClientError("MISSING_PATH_PARAMETER", "public_token cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/public_tokens/${public_token}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${public_token}", str(public_token))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/public_tokens/{encode_path_param(public_token)}"
 
         response_json = self._http_client.delete(path)
 

@@ -14,6 +14,7 @@ from stytch_management.models.project_twilio_api_keys import (
     CreateTwilioAPIKeyResponse,
     GetTwilioAPIKeyResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class ProjectTwilioAPIKeys:
@@ -41,10 +42,7 @@ class ProjectTwilioAPIKeys:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/twilio_api_key"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/twilio_api_key"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -76,10 +74,7 @@ class ProjectTwilioAPIKeys:
         data["twilio_api_key_sid"] = twilio_api_key_sid
         data["twilio_api_key_secret"] = twilio_api_key_secret
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/twilio_api_key"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/twilio_api_key"
 
         response_json = self._http_client.post(path, json=data if data else None)
 

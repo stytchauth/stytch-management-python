@@ -18,6 +18,7 @@ from stytch_management.models.redirecturls import (
     UpdateResponse,
     URLType,
 )
+from stytch_management.paths import encode_path_param
 
 
 class RedirectURLs:
@@ -58,10 +59,7 @@ class RedirectURLs:
         if do_not_promote_defaults is not None:
             data["do_not_promote_defaults"] = do_not_promote_defaults
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/redirect_urls"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/redirect_urls"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -88,10 +86,7 @@ class RedirectURLs:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/redirect_urls"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/redirect_urls"
 
         params: Dict[str, Any] = {}
         params["url"] = url
@@ -118,10 +113,7 @@ class RedirectURLs:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/redirect_urls/all"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/redirect_urls/all"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -159,10 +151,7 @@ class RedirectURLs:
         if do_not_promote_defaults is not None:
             data["do_not_promote_defaults"] = do_not_promote_defaults
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/redirect_urls"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/redirect_urls"
 
         params: Dict[str, Any] = {}
         params["url"] = url
@@ -195,10 +184,7 @@ class RedirectURLs:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/redirect_urls"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/redirect_urls"
 
         params: Dict[str, Any] = {}
         params["url"] = url

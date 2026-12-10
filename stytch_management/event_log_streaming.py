@@ -20,6 +20,7 @@ from stytch_management.models.event_log_streaming import (
     GetResponse,
     UpdateResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class EventLogStreaming:
@@ -53,11 +54,7 @@ class EventLogStreaming:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/event_log_streaming/${destination_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${destination_type}", str(destination_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/event_log_streaming/{encode_path_param(destination_type)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -95,10 +92,7 @@ class EventLogStreaming:
                 else destination_config.dict()
             )
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/event_log_streaming"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/event_log_streaming"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -137,11 +131,7 @@ class EventLogStreaming:
                 else destination_config.dict()
             )
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/event_log_streaming/${destination_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${destination_type}", str(destination_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/event_log_streaming/{encode_path_param(destination_type)}"
 
         response_json = self._http_client.put(path, json=data if data else None)
 
@@ -172,11 +162,7 @@ class EventLogStreaming:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/event_log_streaming/${destination_type}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${destination_type}", str(destination_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/event_log_streaming/{encode_path_param(destination_type)}"
 
         response_json = self._http_client.delete(path)
 
@@ -207,11 +193,7 @@ class EventLogStreaming:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/event_log_streaming/${destination_type}/enable"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${destination_type}", str(destination_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/event_log_streaming/{encode_path_param(destination_type)}/enable"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -242,11 +224,7 @@ class EventLogStreaming:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/event_log_streaming/${destination_type}/disable"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${destination_type}", str(destination_type))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/event_log_streaming/{encode_path_param(destination_type)}/disable"
 
         response_json = self._http_client.post(path, json=data if data else None)
 

@@ -16,6 +16,7 @@ from stytch_management.models.secrets import (
     GetAllResponse,
     GetResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class Secrets:
@@ -43,12 +44,7 @@ class Secrets:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = (
-            "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/secrets"
-        )
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/secrets"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -77,11 +73,7 @@ class Secrets:
             raise ClientError("MISSING_PATH_PARAMETER", "secret_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/secrets/${secret_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${secret_id}", str(secret_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/secrets/{encode_path_param(secret_id)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -107,12 +99,7 @@ class Secrets:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = (
-            "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/secrets"
-        )
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/secrets"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -142,11 +129,7 @@ class Secrets:
             raise ClientError("MISSING_PATH_PARAMETER", "secret_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/secrets/${secret_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${secret_id}", str(secret_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/secrets/{encode_path_param(secret_id)}"
 
         response_json = self._http_client.delete(path)
 
