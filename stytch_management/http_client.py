@@ -5,6 +5,7 @@ from typing import Any, Dict, Optional
 import requests
 import requests.auth
 from stytch_management.errors import StytchError, StytchErrorDetails
+from stytch_management.paths import validate_path
 from stytch_management.version import __version__
 
 DEFAULT_BASE_URL = "https://management.stytch.com/"
@@ -40,6 +41,7 @@ class HTTPClient:
 
     def _build_url(self, path: str) -> str:
         """Build a full URL from a path."""
+        validate_path(path)
         return f"{self.base_url.rstrip('/')}/{path.lstrip('/')}"
 
     def _handle_response(self, response: requests.Response) -> Dict[str, Any]:

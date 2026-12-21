@@ -20,6 +20,7 @@ from stytch_management.models.trustedtokenprofiles import (
     GetResponse,
     UpdateResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class TrustedTokenProfiles:
@@ -74,10 +75,7 @@ class TrustedTokenProfiles:
         if public_key_type is not None:
             data["public_key_type"] = public_key_type
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -106,11 +104,7 @@ class TrustedTokenProfiles:
             raise ClientError("MISSING_PATH_PARAMETER", "profile_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles/${profile_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${profile_id}", str(profile_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles/{encode_path_param(profile_id)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -136,10 +130,7 @@ class TrustedTokenProfiles:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -193,11 +184,7 @@ class TrustedTokenProfiles:
         if can_jit_provision is not None:
             data["can_jit_provision"] = can_jit_provision
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles/${profile_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${profile_id}", str(profile_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles/{encode_path_param(profile_id)}"
 
         response_json = self._http_client.patch(path, json=data if data else None)
 
@@ -226,11 +213,7 @@ class TrustedTokenProfiles:
             raise ClientError("MISSING_PATH_PARAMETER", "profile_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles/${profile_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${profile_id}", str(profile_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles/{encode_path_param(profile_id)}"
 
         response_json = self._http_client.delete(path)
 
@@ -262,11 +245,7 @@ class TrustedTokenProfiles:
         data: Dict[str, Any] = {}
         data["public_key"] = public_key
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles/${profile_id}/keys"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${profile_id}", str(profile_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles/{encode_path_param(profile_id)}/keys"
 
         response_json = self._http_client.post(path, json=data if data else None)
 
@@ -299,12 +278,7 @@ class TrustedTokenProfiles:
             raise ClientError("MISSING_PATH_PARAMETER", "pem_file_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles/${profile_id}/keys/${pem_file_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${profile_id}", str(profile_id))
-        path = path.replace("${pem_file_id}", str(pem_file_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles/{encode_path_param(profile_id)}/keys/{encode_path_param(pem_file_id)}"
 
         response_json = self._http_client.delete(path)
 
@@ -337,12 +311,7 @@ class TrustedTokenProfiles:
             raise ClientError("MISSING_PATH_PARAMETER", "pem_file_id cannot be empty")
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/trusted_token_profiles/${profile_id}/keys/${pem_file_id}"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
-        path = path.replace("${profile_id}", str(profile_id))
-        path = path.replace("${pem_file_id}", str(pem_file_id))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/trusted_token_profiles/{encode_path_param(profile_id)}/keys/{encode_path_param(pem_file_id)}"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)

@@ -15,6 +15,7 @@ from stytch_management.models.passwordstrengthconfig import (
     PasswordStrengthConfig,
     SetResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class PasswordStrengthConfig:
@@ -42,10 +43,7 @@ class PasswordStrengthConfig:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/password_strength_config"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/password_strength_config"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -92,10 +90,7 @@ class PasswordStrengthConfig:
         if luds_min_password_complexity is not None:
             data["luds_min_password_complexity"] = luds_min_password_complexity
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/password_strength_config"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/password_strength_config"
 
         response_json = self._http_client.put(path, json=data if data else None)
 

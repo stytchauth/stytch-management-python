@@ -18,6 +18,7 @@ from stytch_management.models.sdk import (
     SetB2BConfigResponse,
     SetConsumerConfigResponse,
 )
+from stytch_management.paths import encode_path_param
 
 
 class SDK:
@@ -45,10 +46,7 @@ class SDK:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/sdk/consumer"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/sdk/consumer"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -78,10 +76,7 @@ class SDK:
         if config is not None:
             data["config"] = config if isinstance(config, dict) else config.dict()
 
-        # Build URL with path parameters
-        path = "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/sdk/consumer"
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/sdk/consumer"
 
         response_json = self._http_client.put(path, json=data if data else None)
 
@@ -106,12 +101,7 @@ class SDK:
             )
         data: Dict[str, Any] = {}
 
-        # Build URL with path parameters
-        path = (
-            "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/sdk/b2b"
-        )
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/sdk/b2b"
 
         params: Dict[str, Any] = {}
         response_json = self._http_client.get(path, params=params if params else None)
@@ -141,12 +131,7 @@ class SDK:
         if config is not None:
             data["config"] = config if isinstance(config, dict) else config.dict()
 
-        # Build URL with path parameters
-        path = (
-            "/pwa/v3/projects/${project_slug}/environments/${environment_slug}/sdk/b2b"
-        )
-        path = path.replace("${project_slug}", str(project_slug))
-        path = path.replace("${environment_slug}", str(environment_slug))
+        path = f"/pwa/v3/projects/{encode_path_param(project_slug)}/environments/{encode_path_param(environment_slug)}/sdk/b2b"
 
         response_json = self._http_client.put(path, json=data if data else None)
 
